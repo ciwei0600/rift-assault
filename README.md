@@ -2,7 +2,16 @@
 
 一款本地单人小队撤离游戏，用 Three.js 渲染。五张地图、七名可选干员、两名 AI 队友、一支友军和两支敌对小队。另有靶场、武器改装、收藏仓库和模拟抽奖。所有金额都是本地游戏数值，没有真实支付。
 
-## 开始游戏
+## Windows 免安装版
+
+**[下载《裂空突袭》v1.0.0 · Windows x64 ZIP（6.81 MB）](https://github.com/ciwei0600/rift-assault/releases/download/v1.0.0/Rift-Assault-Windows-x64.zip)**　[版本说明与校验值](https://github.com/ciwei0600/rift-assault/releases/tag/v1.0.0)
+
+1. 右键点击下载的 ZIP，选择“全部解压”。
+2. 打开解压后的文件夹，双击 **裂空突袭.exe** 即可离线游玩。请保留同目录下的 HTML 文件和 `windows` 子目录。
+
+适用于 Windows 10 / 11 x64，需要支持 WebGL 的显卡、.NET Framework 4.6.2 或更新版本和 WebView2 Runtime。若电脑缺少运行时，可从 [微软官网](https://developer.microsoft.com/microsoft-edge/webview2/) 获取，或用支持 WebGL 的浏览器打开同目录下的 `裂空突袭.html`。启动器未做代码签名。
+
+## 从源码运行与构建
 
 下载仓库并解压，在支持 WebGL 的环境中打开 [游戏入口](./index.html)。请保留项目的相对目录结构，整个文件夹可以移动。
 
