@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>裂空突袭 · 沙海哨站</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="stage"></div>
+<canvas id="hud"></canvas>
+<section id="screen" class="lobby">
+  <div id="hero"><img id="recruit" alt="出战干员"><img src="assets/op1.png" alt="白色航天机甲威龙"><img src="assets/op0.png" alt="金色骷髅面具和金玫瑰外骨骼红狼"></div>
+  <header><div class="brand">
+  <svg viewBox="0 0 66 45" width="58" fill="currentColor"><path d="M0 1h26l7 13 7-13h26L55 11H45L33 34 21 11H11z"/><path fill="#ffcf38" d="M12 16h9l12 22 12-22h9L33 45z"/></svg>
+  <b>先锋小队</b><span></span><small>VANGUARD</small></div>
+  <div class="tools"><button id="shopOpen">商城</button><button id="labOpen">靶场</button><button id="bladeOpen" type="button">刀库</button><button id="vaultOpen">仓库 / 改枪</button><div id="money"><small>总资产</small><b id="assetValue">◆　1,000 亿</b></div>
+  <button id="musicToggle" title="夜航突袭 · 开关背景音乐" aria-label="开关背景音乐" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="18" cy="15" rx="3" ry="2.5" fill="currentColor"/></svg></button>
+  <button id="sound" title="关闭全部声音" aria-label="开关全部声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path id="wave" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/></svg></button>
+  <button id="full" title="全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6"/></svg></button></div></header>
+  <main>
+    <div class="over"><i></i><span id="eyebrow">RIFT ASSAULT</span></div>
+    <h1 id="title">裂空突袭</h1>
+    <div id="loadout"></div>
+    <div class="mission"><svg viewBox="0 0 24 24"><path d="M20 10Q20 15 12 22 4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="place">沙海哨站</span><em></em>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg><span id="task">消灭 4 名哨兵</span></div>
+    <button id="start"><span>开始行动</span><svg viewBox="0 0 36 24"><path d="m3 3 9 9-9 9m11-18 9 9-9 9m11-18 9 9-9 9" stroke-width="4"/></svg></button>
+    <button id="reset" hidden>返回大厅</button>
+    <div id="error"></div>
+  </main>
+  <aside id="profile"></aside>
+  <footer>
+    <span><kbd>W A S D</kbd>移动</span>
+    <span><svg viewBox="0 0 24 28"><rect x="3" y="2" width="18" height="24" rx="9"/><path d="M12 2v10H3Q3 2 12 2" fill="#ffce39" stroke="none"/><path d="M3 12h18M12 2v10"/></svg>按住连发</span>
+    <span><kbd>T</kbd>切换视角</span><span><kbd>R</kbd>换弹</span><span><kbd>空格</kbd>跳跃</span>
+    <span><kbd>V</kbd>喷气 12m <b>∞</b></span><span><kbd>E</kbd>磁力炸弹 <b>×3</b></span><span><kbd>Q</kbd>召唤机甲</span><span><kbd>F</kbd>开箱 / 长按电钻</span><span><kbd>Y</kbd>驾驶机甲</span><span><kbd>H</kbd>检视</span><span><kbd>F2</kbd>动作</span><span><kbd>3</kbd>刀</span><span><kbd>4</kbd>急救</span><span id="triKey"><kbd>C Z G J</kbd>专属技能</span><span><kbd>Esc</kbd>暂停</span>
+  </footer>
+</section>
+<section id="bladePage" hidden>
+<div class="locker"><div class="lockerHead"><div><small>MELEE　 /　13</small><h2>近战刀库</h2></div><button id="bladeBack">返回　 Esc</button></div>
+<div class="bladeTop"><button id="bladeAuto">跟随干员</button><b id="bladeChoice"></b><span>点击刀具装备　·　3 切刀　H 检视　1 切枪</span></div>
+<div id="bladeGrid"></div></div></section>
+<section id="actionMenu" hidden><div class="locker"><div class="lockerHead"><div><small>OPERATOR   /   F2</small><h2>选择动作</h2></div><button id="actionsBack">返回　Esc</button></div><div id="actionGrid"></div><p>点击动作播放 · 移动或开火可结束动作</p></div></section>
+<section id="departmentPage" hidden>
+  <div class="locker"><div class="lockerHead"><div><small>SPECIAL OPERATIONS　 /　07</small><h2>特战部门</h2></div><button id="teamBack">返回　 Esc</button></div>
+  <div id="upgradeBar"></div><div id="roster"></div></div>
+</section>
+<section id="storage" hidden>
+<div class="locker"><div class="lockerHead"><div><small id="storeMode"></small><h2 id="storeTitle"></h2></div><button id="storeBack">返回　 Esc</button></div>
+<div id="storeTabs"></div><div id="audioPicker" hidden>
+<div class="musicRow"><b>背景音乐　《夜航突袭》</b><span>整局循环</span><input id="musicVolume" aria-label="背景音乐音量" type="range" min="0" max="100" value="38"><output id="musicValue">38%</output></div>
+<p><span id="scoreStatus"></span>　<button id="previewScore" type="button">试听</button>　<button id="restoreScore" type="button">恢复内置音频</button></p>
+<label>更换撤离音频　<input type="file" id="scoreFile" accept="audio/*"></label><label>“小伯伯”日语原声　<input type="file" id="speechFile" accept="audio/*"></label>
+<p>内置音乐从敬礼开始播放，在撤离成功页面继续播放。自选音乐和语音仅在本次运行有效。</p>
+</div><div id="storeHint"></div><div id="storeBody"></div></div>
+</section>
+<script src="assets/three.min.js"></script>
+<script src="art.js"></script>
+<script src="arsenal.js"></script>
+<script src="loadout.js"></script>
+<script src="special.js"></script>
+<script src="performance.js"></script>
+<script src="field.js"></script>
+<script src="expedition.js"></script>
+<script src="armory.js"></script>
+<script src="combat.js"></script>
+<script src="pilot.js"></script>
+<script src="raid.js"></script>
+<script src="terminal.js"></script>
+<script src="assets/suits.js"></script>
+<script src="department.js"></script>
+<script src="actions.js"></script>
+<script src="squad.js"></script>
+<script src="encounter.js"></script>
+<section id="foundry" hidden>
+  <div id="turntable"></div><div id="fxWash"></div>
+  <header><div><small>VANGUARD　 /　 ARMORY</small><h2>枪械商城</h2></div>
+  <div class="shopTools"><button id="specialOpen">干员专品</button><b id="credit"></b><button id="shopBack">返回大厅　Esc</button></div></header>
+  <section id="specialBay" hidden>
+    <div class="bayBar"><b>商城　 /　 干员专品</b><nav id="opPools"></nav><button id="gunPool">枪械抽奖</button><button id="exitPool">返回大厅　Esc</button></div>
+    <div id="poolInfo"><small id="poolCode"></small><h1 id="poolTitle"></h1><strong id="poolRole"></strong>
+      <p>前七抽随机获得不同部件<br>第八抽解锁整套皮肤与专属手套</p>
+      <button id="poolEquip"></button> <button id="poolReplay">重播动画</button>
+    </div>
+    <div id="poolFooter">
+      <div><b id="poolState"></b><div id="prizeTrack"></div></div>
+      <div class="poolBuy"><button id="poolRoll"></button><div id="poolMoney"></div></div>
+    </div>
+    <div id="drawSequence" hidden><video id="orbitFilm" playsinline preload="none" data-local-src="assets/orbit-draw.mp4"></video><button id="skipPool">跳过动画　›</button></div>
+  </section>
+  <div id="spinText"></div><button id="skipSpin">跳过动画　›</button>
+  <div id="result"><small id="editionCode"></small><h2 id="editionName"></h2><span id="rarity"></span></div>
+  <div id="shopTray"><div class="shopTools"><button id="equipM"></button><button id="tryM">靶场试枪</button><button id="roll">抽取一次　/　1 元</button></div><div id="rollTip"></div></div>
+  <div id="rack"><b id="rackTitle"></b><div id="shelf"></div></div>
+</section>
+<section id="labConfig" hidden><div class="labSheet">
+  <small>TRAINING　 /　 01</small><h2>训练靶场</h2><p>自由试用全部干员与枪皮，退出后恢复出战配装。</p>
+  <h3>选择干员</h3><div id="labOps"></div>
+  <h3>试用武器</h3><select id="labWeapon"></select>
+  <p>Tab 更换配装　·　H 检视　·　N 补给并复位　·　Esc 暂停</p>
+  <div class="shopTools"><button id="labBack">返回大厅</button><button id="labGo">进入靶场　›</button></div>
+</div></section>
+<script src="foundry.js"></script>
+<section hidden id="deployment">
+  <video id="landingFilm" playsinline preload="auto" disablepictureinpicture></video>
+  <div id="muster">
+    <div class="briefing"><div><small id="zoneID"></small><h2 id="dropzone"></h2></div>
+      <div class="timeDial"><span id="seconds">09</span></div>
+      <div><small>先锋小队　/　03</small><p>选好干员后自动出发</p></div></div>
+    <div id="formation"></div>
+    <div id="pickRow"><div><strong>选择出战干员</strong><span>点击头像或按 1 – 7 切换</span>
+      <button id="standDown">返回大厅　Esc</button></div><div id="choicesOp"></div></div>
+  </div>
+  <div id="arrival" hidden>
+    <div id="filmTitle"><small id="filmCode"></small><strong id="filmMap"></strong></div>
+    <div id="filmTeam"></div><button id="skipFilm">跳过入场　空格  ›</button>
+    <div id="filmProgress"></div>
+  </div>
+</section>
+<script src="deployment.js"></script>
+<script src="viewmodel.js"></script>
+<script src="operations.js"></script>
+<script src="specialdraw.js"></script>
+<script src="game.js"></script>
+</body></html>

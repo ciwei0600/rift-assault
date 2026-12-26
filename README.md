@@ -4,7 +4,7 @@
 
 ## 开始游戏
 
-下载仓库并解压，在电脑上打开 `index.html`。也可以在目录中运行 `python -m http.server 8000 --bind 127.0.0.1`，访问 [本机游戏](http://127.0.0.1:8000/)。需要支持 WebGL 的环境。
+下载仓库并解压，在支持 WebGL 的环境中打开 [游戏入口](./index.html)。请保留项目的相对目录结构，整个文件夹可以移动。
 
 在 Windows x64 上可构建独立窗口版本。安装 Python 3、.NET Framework 和 WebView2 Runtime 后，在项目根目录用 PowerShell 运行以下命令。首次编译会从 NuGet 获取固定版本的 WebView2 SDK。
 

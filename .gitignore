@@ -1,0 +1,22 @@
+# Generated launchers and local test tools
+/*.exe
+/*.html
+!/index.html
+/*.blend*
+/*.zip
+/check.cjs
+/windows/*
+!/windows/build.ps1
+!/windows/Rift.cs
+!/windows/render-test.cjs
+!/windows/operators.py
+__pycache__/
+*.log
+.env*
+# Keep recordings, music, local artwork, captures and runtime files private.
+/assets/*
+!/assets/three.min.js
+!/assets/three.LICENSE.txt
+!/assets/suits.js
+!/assets/op[0-5].png
+!/assets/inventory.png
